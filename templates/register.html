@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | Placify{% endblock %}
+
+{% block content %}
+
+<div style="max-width:450px; margin:35px auto; padding:40px;
+background:#321D20; border:1px solid #C5A46D;">
+
+    <h1 style="color:#C5A46D; text-align:center; margin-bottom:10px;">
+        Create Account
+    </h1>
+
+    <p style="color:#B8A995; text-align:center; margin-bottom:30px;">
+        Begin your placement journey with Placify.
+    </p>
+
+    <form method="POST" action="/register">
+
+        <label>Full Name</label>
+        <input type="text" name="name" required
+        placeholder="Enter your full name"
+        style="width:100%; padding:13px; margin:10px 0 20px;
+        background:#241916; color:#F5EBD8;
+        border:1px solid #80604D;">
+
+        <label>Email Address</label>
+        <input type="email" name="email" required
+        placeholder="Enter your email"
+        style="width:100%; padding:13px; margin:10px 0 20px;
+        background:#241916; color:#F5EBD8;
+        border:1px solid #80604D;">
+
+        <label>Password</label>
+        <input type="password" name="password" required
+        minlength="8" placeholder="Create a password (8 characters minimum)"
+        style="width:100%; padding:13px; margin:10px 0 20px;
+        background:#241916; color:#F5EBD8;
+        border:1px solid #80604D;">
+
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" required
+        minlength="8" placeholder="Confirm your password"
+        style="width:100%; padding:13px; margin:10px 0 25px;
+        background:#241916; color:#F5EBD8;
+        border:1px solid #80604D;">
+
+        <button type="submit"
+        style="width:100%; padding:14px;
+        background:#6B1F35; color:#F5EBD8;
+        border:1px solid #C5A46D; cursor:pointer;">
+            Create Account
+        </button>
+
+    </form>
+
+    <p style="text-align:center; margin-top:25px; color:#B8A995;">
+        Already have an account?
+        <a href="/login" style="color:#C5A46D;">Login here</a>
+    </p>
+
+</div>
+
+{% endblock %}

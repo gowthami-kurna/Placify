@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Placify{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        :root {
+            --burgundy: #6B1F35;
+            --gold: #C5A46D;
+            --ivory: #F5EBD8;
+            --espresso: #241916;
+            --muted: #B8A995;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--espresso);
+            color: var(--ivory);
+            font-family: Georgia, serif;
+        }
+
+        nav {
+            background: #321D20;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: var(--ivory);
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        main {
+            min-height: 75vh;
+            padding: 40px 8%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted);
+            border-top: 1px solid #59413B;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">PLACIFY</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        © 2026 Placify | Your Placement Journey Begins Here
+    </footer>
+</body>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</html>

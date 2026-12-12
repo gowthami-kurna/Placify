@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | Placify{% endblock %}
+
+{% block content %}
+
+<div style="max-width:430px; margin:50px auto; padding:40px;
+background:#321D20; border:1px solid #C5A46D;">
+
+    <h1 style="color:#C5A46D; text-align:center; margin-bottom:10px;">
+        Welcome Back
+    </h1>
+
+    <p style="color:#B8A995; text-align:center; margin-bottom:30px;">
+        Continue your placement journey.
+    </p>
+
+    <form method="POST" action="/login">
+
+        <label>Email Address</label>
+        <input type="email" name="email" required
+        placeholder="Enter your email"
+        style="width:100%; padding:13px; margin:10px 0 20px;
+        background:#241916; color:#F5EBD8;
+        border:1px solid #80604D;">
+
+        <label>Password</label>
+        <input type="password" name="password" required
+        placeholder="Enter your password"
+        style="width:100%; padding:13px; margin:10px 0 25px;
+        background:#241916; color:#F5EBD8;
+        border:1px solid #80604D;">
+
+        <button type="submit"
+        style="width:100%; padding:14px;
+        background:#6B1F35; color:#F5EBD8;
+        border:1px solid #C5A46D; cursor:pointer;">
+            Login
+        </button>
+
+    </form>
+
+    <p style="text-align:center; margin-top:25px; color:#B8A995;">
+        Don't have an account?
+        <a href="/register" style="color:#C5A46D;">Register here</a>
+    </p>
+
+</div>
+
+{% endblock %}
