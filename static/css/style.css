@@ -1,10 +1,13 @@
 
+
 :root {
-    --burgundy: #6B1F35;
-    --gold: #C5A46D;
-    --ivory: #F5EBD8;
-    --espresso: #241916;
-    --muted: #B8A995;
+    --primary: #087cff;
+    --secondary: #12caff;
+    --background: #050d20;
+    --card: #10203b;
+    --text: #f5f8ff;
+    --muted: #b6c5dd;
+    --border: #234777;
 }
 
 * {
@@ -13,64 +16,64 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background: var(--espresso);
-    color: var(--ivory);
-    font-family: Georgia, serif;
-}
-
-nav {
-    background: #321D20;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--gold);
-}
-
-.logo {
-    color: var(--gold);
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-nav a {
-    color: var(--ivory);
-    text-decoration: none;
-    margin-left: 25px;
-}
-
-nav a:hover {
-    color: var(--gold);
-}
-
-main {
-    min-height: 75vh;
-    padding: 40px 8%;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 button, .btn {
-    background: var(--burgundy);
-    color: var(--ivory);
-    border: 1px solid var(--gold);
+    background: linear-gradient(100deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
     padding: 13px 25px;
+    border-radius: 25px;
     cursor: pointer;
-    font-family: Georgia, serif;
+    font-family: Arial, sans-serif;
+    transition: .3s;
 }
 
 button:hover, .btn:hover {
-    background: #8A304B;
+    box-shadow: 0 0 20px #168cff80;
+    transform: translateY(-2px);
 }
 
-input {
+input, textarea, select {
     outline: none;
-    border-radius: 3px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    background: #0c1930;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 8px #168cff40;
+}
+
+a {
+    transition: .3s;
 }
 
 footer {
     text-align: center;
     padding: 25px;
     color: var(--muted);
-    border-top: 1px solid #59413B;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    input, textarea, select {
+        max-width: 100%;
+    }
 }

@@ -1,4 +1,5 @@
 
+
 from flask import Flask, render_template, request, redirect, session, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 from db import get_db_connection
@@ -8,6 +9,10 @@ app.secret_key = "placify-development-secret"
 
 
 @app.route("/")
+def home():
+    return render_template("index.html")
+
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":

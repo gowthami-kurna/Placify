@@ -1,50 +1,155 @@
 
+
 {% extends "base.html" %}
 
 {% block title %}Login | Placify{% endblock %}
 
 {% block content %}
 
-<div style="max-width:430px; margin:50px auto; padding:40px;
-background:#321D20; border:1px solid #C5A46D;">
+<style>
+.login-wrapper {
+    min-height: 72vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+    background:
+        radial-gradient(circle at 20% 20%, #082b70 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, #003e80 0%, transparent 40%);
+}
 
-    <h1 style="color:#C5A46D; text-align:center; margin-bottom:10px;">
-        Welcome Back
-    </h1>
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    background: rgba(10, 25, 57, 0.88);
+    border: 1px solid rgba(40, 145, 255, 0.55);
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(0, 105, 255, 0.2);
+    backdrop-filter: blur(15px);
+}
 
-    <p style="color:#B8A995; text-align:center; margin-bottom:30px;">
-        Continue your placement journey.
-    </p>
+.login-card h1 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
 
-    <form method="POST" action="/login">
+.login-card .subtitle {
+    color: #a9c8f5;
+    text-align: center;
+    margin-bottom: 30px;
+}
 
-        <label>Email Address</label>
-        <input type="email" name="email" required
-        placeholder="Enter your email"
-        style="width:100%; padding:13px; margin:10px 0 20px;
-        background:#241916; color:#F5EBD8;
-        border:1px solid #80604D;">
+.login-card label {
+    display: block;
+    color: #dceaff;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
 
-        <label>Password</label>
-        <input type="password" name="password" required
-        placeholder="Enter your password"
-        style="width:100%; padding:13px; margin:10px 0 25px;
-        background:#241916; color:#F5EBD8;
-        border:1px solid #80604D;">
+.login-card input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 22px;
+    background: #08172f;
+    color: white;
+    border: 1px solid #315a91;
+    border-radius: 9px;
+    font-size: 14px;
+}
 
-        <button type="submit"
-        style="width:100%; padding:14px;
-        background:#6B1F35; color:#F5EBD8;
-        border:1px solid #C5A46D; cursor:pointer;">
-            Login
-        </button>
+.login-card input:focus {
+    border-color: #13bfff;
+    outline: none;
+    box-shadow: 0 0 10px rgba(19, 191, 255, 0.3);
+}
 
-    </form>
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(90deg, #087cff, #08c9f5);
+    box-shadow: 0 0 18px rgba(0, 153, 255, 0.4);
+    transition: 0.3s;
+}
 
-    <p style="text-align:center; margin-top:25px; color:#B8A995;">
-        Don't have an account?
-        <a href="/register" style="color:#C5A46D;">Register here</a>
-    </p>
+.login-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(0, 190, 255, 0.6);
+}
+
+.login-card .register-link {
+    text-align: center;
+    color: #a9c8f5;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.login-card a {
+    color: #20caff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-card a:hover {
+    text-decoration: underline;
+}
+
+.login-brand {
+    text-align: center;
+    color: #19baff;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+@media(max-width: 480px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+}
+</style>
+
+<div class="login-wrapper">
+
+    <div class="login-card">
+
+        <p class="login-brand">PLACIFY</p>
+
+        <h1>Welcome Back!</h1>
+
+        <p class="subtitle">
+            Your placement journey continues here.
+        </p>
+
+        <form method="POST" action="/login">
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login →</button>
+
+        </form>
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="/register">Create Account</a>
+        </p>
+
+    </div>
 
 </div>
 

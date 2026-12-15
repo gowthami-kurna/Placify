@@ -1,64 +1,612 @@
 
+
 {% extends "base.html" %}
 
-{% block title %}Placify | Home{% endblock %}
+{% block title %}Placify | Placement Preparation{% endblock %}
 
 {% block content %}
 
-<section style="text-align:center; padding:75px 20px;">
+<style>
+.home-page {
+    background: #050d20;
+    color: #f5f8ff;
+    overflow: hidden;
+}
 
-    <p style="color:#C5A46D; letter-spacing:4px; margin-bottom:20px;">
-        YOUR FUTURE STARTS HERE
-    </p>
+.home-page * {
+    box-sizing: border-box;
+}
 
-    <h1 style="font-size:52px; color:#F5EBD8; margin-bottom:20px;">
-        Prepare Today.<br>
-        <span style="color:#C5A46D;">Succeed Tomorrow.</span>
-    </h1>
+.home-container {
+    width: 92%;
+    max-width: 1250px;
+    margin: auto;
+}
 
-    <p style="color:#B8A995; font-size:18px; max-width:650px; margin:0 auto 35px; line-height:1.8;">
-        Welcome to Placify — your personal placement preparation
-        platform. Improve your skills, practice questions and
-        get ready for your dream career.
-    </p>
+.home-hero {
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    padding: 65px 0;
+    gap: 35px;
+}
 
-    <a href="/register"
-       style="background:#6B1F35; color:#F5EBD8;
-       padding:15px 32px; text-decoration:none;
-       border:1px solid #C5A46D; display:inline-block;
-       margin:10px;">
-       Get Started
-    </a>
+.hero-content {
+    flex: 1;
+    min-width: 280px;
+}
 
-    <a href="/login"
-       style="color:#C5A46D; padding:15px 32px;
-       text-decoration:none; border:1px solid #C5A46D;
-       display:inline-block; margin:10px;">
-       Login
-    </a>
+.hero-label, .section-label {
+    color: #38caff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
 
-</section>
+.hero-content h1 {
+    font-size: clamp(55px, 8vw, 88px);
+    line-height: 1;
+    margin: 15px 0;
+    font-weight: 800;
+}
 
-<section style="display:flex; flex-wrap:wrap; gap:25px; justify-content:center; padding:30px 0;">
+.blue-text {
+    color: #168cff;
+}
 
-    <div style="background:#321D20; border:1px solid #6B1F35; padding:30px; width:250px;">
-        <h2 style="color:#C5A46D;">01</h2>
-        <h3 style="margin:15px 0;">Aptitude Practice</h3>
-        <p style="color:#B8A995;">Strengthen your logical thinking and problem-solving skills.</p>
-    </div>
+.hero-content h2 {
+    font-size: 25px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
 
-    <div style="background:#321D20; border:1px solid #6B1F35; padding:30px; width:250px;">
-        <h2 style="color:#C5A46D;">02</h2>
-        <h3 style="margin:15px 0;">Coding Practice</h3>
-        <p style="color:#B8A995;">Practice Python and programming questions.</p>
-    </div>
+.hero-content p {
+    color: #bdc9df;
+    line-height: 1.8;
+    max-width: 480px;
+}
 
-    <div style="background:#321D20; border:1px solid #6B1F35; padding:30px; width:250px;">
-        <h2 style="color:#C5A46D;">03</h2>
-        <h3 style="margin:15px 0;">Interview Preparation</h3>
-        <p style="color:#B8A995;">Build confidence for your placement interviews.</p>
-    </div>
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 28px;
+}
 
-</section>
+.home-btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 13px 27px;
+    border-radius: 30px;
+    color: white;
+    border: 1px solid #258dff;
+    transition: .3s;
+}
+
+.home-btn.primary {
+    background: linear-gradient(100deg, #087cff, #12caff);
+    box-shadow: 0 0 20px #087cff65;
+}
+
+.home-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 22px #168cff80;
+}
+
+.hero-visual {
+    flex: 1;
+    min-width: 280px;
+    min-height: 330px;
+    border: 1px solid #1766b5;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 70% 40%, #104a9b80, transparent 55%),
+        linear-gradient(140deg, #101f43, #030a19);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-shadow: 0 0 40px #086bff30;
+}
+
+.laptop-card {
+    width: 100%;
+    padding: 30px 15px;
+    border: 1px solid #248cff;
+    border-radius: 14px;
+    background: #07142b;
+    text-align: center;
+    box-shadow: 0 15px 35px #0008;
+}
+
+.laptop-icon {
+    font-size: 75px;
+    color: #168cff;
+}
+
+.laptop-card h3 {
+    color: #55caff;
+    font-size: 25px;
+}
+
+.laptop-card p {
+    color: #b9cce9;
+}
+
+.code-line {
+    color: #54caff;
+    background: #102447;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.quick-features {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    padding: 25px 0;
+    border-top: 1px solid #18365d;
+    border-bottom: 1px solid #18365d;
+}
+
+.quick-item {
+    text-align: center;
+    padding: 12px 5px;
+    border-right: 1px solid #233b60;
+}
+
+.quick-item:last-child {
+    border: none;
+}
+
+.quick-item span {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 10px;
+    color: #35baff;
+}
+
+.quick-item h4 {
+    margin: 5px 0;
+}
+
+.quick-item p {
+    font-size: 12px;
+    color: #aabbd5;
+}
+
+.home-section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #b6c5dd;
+}
+
+.benefits-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.benefits-text h2 {
+    font-size: 38px;
+    line-height: 1.2;
+}
+
+.benefits-text p {
+    color: #b6c5dd;
+    line-height: 1.8;
+}
+
+.benefits-list {
+    list-style: none;
+    padding: 0;
+    line-height: 2.5;
+    color: #dce8ff;
+}
+
+.benefits-list li::before {
+    content: "✓";
+    background: #087cff;
+    color: white;
+    padding: 3px 7px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.progress-card {
+    background: linear-gradient(135deg, #102750, #071329);
+    border: 1px solid #2365ad;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 0 30px #087cff20;
+}
+
+.progress-card h3 {
+    margin-top: 0;
+}
+
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.stat-box {
+    background: #172e50;
+    padding: 20px 8px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.stat-box strong {
+    display: block;
+    font-size: 24px;
+    color: #36c7ff;
+}
+
+.stat-box small {
+    color: #b9c9df;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.module-card {
+    background: linear-gradient(145deg, #142542, #09152b);
+    border: 1px solid #234777;
+    border-radius: 14px;
+    padding: 23px 16px;
+    transition: .3s;
+}
+
+.module-card:hover {
+    transform: translateY(-7px);
+    border-color: #27aaff;
+    box-shadow: 0 0 20px #168cff30;
+}
+
+.module-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.module-card h3 {
+    margin: 8px 0;
+}
+
+.module-card p {
+    color: #b4c4dc;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.about-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    background: linear-gradient(120deg, #10264a, #071329);
+    border: 1px solid #1c477a;
+    border-radius: 18px;
+    padding: 35px;
+}
+
+.about-visual {
+    min-height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #0756a880, transparent 65%);
+    font-size: 100px;
+}
+
+.about-content p {
+    color: #bac9df;
+    line-height: 1.8;
+}
+
+.cta-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 30px;
+    background: linear-gradient(100deg, #1246a6, #101b55);
+    border: 1px solid #298bff;
+    border-radius: 18px;
+    box-shadow: 0 0 30px #087cff30;
+}
+
+.cta-box p {
+    color: #d4e3ff;
+}
+
+@media(max-width: 850px) {
+    .quick-features {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .home-hero, .benefits-layout, .about-box {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+
+    .hero-content h1 {
+        font-size: 58px;
+    }
+
+    .quick-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .home-section {
+        padding: 45px 0;
+    }
+}
+</style>
+
+<div class="home-page">
+
+<div class="home-container">
+
+    <!-- HERO SECTION -->
+    <section class="home-hero">
+
+        <div class="hero-content">
+            <div class="hero-label">PREPARE • PRACTICE • PLACED</div>
+
+            <h1>Placify<span class="blue-text">.</span></h1>
+
+            <h2>Your All-in-One Platform for
+                <span class="blue-text">Placement</span> Preparation
+            </h2>
+
+            <p>
+                Upskill, practice and ace your interviews with
+                AI-powered tools, curated resources and real
+                placement insights.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/register" class="home-btn primary">
+                    Start Learning →
+                </a>
+
+                <a href="#features" class="home-btn">
+                    Explore Features →
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="laptop-card">
+                <div class="laptop-icon">⌨</div>
+                <h3>Build Your Skills</h3>
+                <p>Practice. Improve. Get Placement Ready.</p>
+                <div class="code-line">def success(): return "Placed!"</div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- QUICK FEATURES -->
+    <section class="quick-features" id="features">
+
+        <div class="quick-item">
+            <span>⌨</span>
+            <h4>Coding Practice</h4>
+            <p>Solve programming questions</p>
+        </div>
+
+        <div class="quick-item">
+            <span>▤</span>
+            <h4>SQL Mastery</h4>
+            <p>Query and analyze data</p>
+        </div>
+
+        <div class="quick-item">
+            <span>▥</span>
+            <h4>Aptitude Prep</h4>
+            <p>Sharpen logical skills</p>
+        </div>
+
+        <div class="quick-item">
+            <span>▣</span>
+            <h4>Interview Ready</h4>
+            <p>Prepare for interviews</p>
+        </div>
+
+        <div class="quick-item">
+            <span>▦</span>
+            <h4>Company Prep</h4>
+            <p>Prepare for placements</p>
+        </div>
+
+    </section>
+
+    <!-- WHY PLACIFY -->
+    <section class="home-section">
+
+        <div class="benefits-layout">
+
+            <div class="benefits-text">
+                <div class="section-label">WHY PLACIFY?</div>
+
+                <h2>What You Get <span class="blue-text">Here?</span></h2>
+
+                <p>
+                    A complete platform to prepare for placements,
+                    improve your skills and build confidence
+                    for your future career.
+                </p>
+
+                <ul class="benefits-list">
+                    <li>Topic-wise Practice and Mock Tests</li>
+                    <li>Structured Learning Resources</li>
+                    <li>Personalized Learning Path</li>
+                    <li>Performance Tracking</li>
+                </ul>
+
+                <a href="#modules" class="home-btn primary">
+                    Learn More →
+                </a>
+            </div>
+
+            <div class="progress-card">
+                <h3>Placify | Your Preparation Dashboard</h3>
+                <p>Track your learning journey in one place.</p>
+
+                <div class="progress-stats">
+                    <div class="stat-box">
+                        <strong>📊</strong>
+                        <small>Progress</small>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>📚</strong>
+                        <small>Practice</small>
+                    </div>
+
+                    <div class="stat-box">
+                        <strong>🎯</strong>
+                        <small>Goals</small>
+                    </div>
+                </div>
+
+                <p class="code-line">Your placement journey starts here!</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PREPARATION MODULES -->
+    <section class="home-section" id="modules">
+
+        <div class="section-heading">
+            <div class="section-label">PREPARATION MODULES</div>
+            <h2>Your Complete <span class="blue-text">Preparation</span> Kit</h2>
+            <p>Everything you need to become placement ready.</p>
+        </div>
+
+        <div class="modules-grid">
+
+            <div class="module-card">
+                <div class="module-icon">🐍</div>
+                <h3>Python</h3>
+                <p>Learn programming concepts and practice coding.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🗄️</div>
+                <h3>SQL</h3>
+                <p>Practice queries, databases and problem-solving.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🧠</div>
+                <h3>Aptitude</h3>
+                <p>Improve logical, quantitative and reasoning skills.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">👥</div>
+                <h3>Technical & HR</h3>
+                <p>Prepare for technical and HR interview rounds.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🏢</div>
+                <h3>Company Prep</h3>
+                <p>Get ready for company placement assessments.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="home-section" id="about">
+
+        <div class="about-box">
+
+            <div class="about-visual">💻</div>
+
+            <div class="about-content">
+                <div class="section-label">ABOUT PLACIFY</div>
+
+                <h2>Build Skills. Shape Your
+                    <span class="blue-text">Career.</span>
+                </h2>
+
+                <p>
+                    Placify is a student placement preparation
+                    platform designed to bridge the gap between
+                    learning and career opportunities.
+                    With structured practice and useful resources,
+                    students can prepare for their placement journey
+                    with confidence.
+                </p>
+
+                <a href="#modules" class="home-btn primary">
+                    Know More →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="home-section">
+
+        <div class="cta-box">
+            <div>
+                <h2>Ready to Start Your Placement Journey?</h2>
+                <p>Join Placify and take your first step towards your dream career!</p>
+            </div>
+
+            <a href="/register" class="home-btn primary">
+                Get Started →
+            </a>
+        </div>
+
+    </section>
+
+</div>
+</div>
 
 {% endblock %}

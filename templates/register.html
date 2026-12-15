@@ -5,60 +5,160 @@
 
 {% block content %}
 
-<div style="max-width:450px; margin:35px auto; padding:40px;
-background:#321D20; border:1px solid #C5A46D;">
+<style>
+.register-wrapper {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    background:
+        radial-gradient(circle at 15% 20%, #082b70 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, #003e80 0%, transparent 40%);
+}
 
-    <h1 style="color:#C5A46D; text-align:center; margin-bottom:10px;">
-        Create Account
-    </h1>
+.register-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 38px;
+    background: rgba(10, 25, 57, 0.90);
+    border: 1px solid rgba(40, 145, 255, 0.55);
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(0, 105, 255, 0.2);
+    backdrop-filter: blur(15px);
+}
 
-    <p style="color:#B8A995; text-align:center; margin-bottom:30px;">
-        Begin your placement journey with Placify.
-    </p>
+.register-card h1 {
+    color: white;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
 
-    <form method="POST" action="/register">
+.register-subtitle {
+    color: #a9c8f5;
+    text-align: center;
+    margin-bottom: 28px;
+}
 
-        <label>Full Name</label>
-        <input type="text" name="name" required
-        placeholder="Enter your full name"
-        style="width:100%; padding:13px; margin:10px 0 20px;
-        background:#241916; color:#F5EBD8;
-        border:1px solid #80604D;">
+.register-brand {
+    text-align: center;
+    color: #19baff;
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
 
-        <label>Email Address</label>
-        <input type="email" name="email" required
-        placeholder="Enter your email"
-        style="width:100%; padding:13px; margin:10px 0 20px;
-        background:#241916; color:#F5EBD8;
-        border:1px solid #80604D;">
+.register-card label {
+    display: block;
+    color: #dceaff;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
 
-        <label>Password</label>
-        <input type="password" name="password" required
-        minlength="8" placeholder="Create a password (8 characters minimum)"
-        style="width:100%; padding:13px; margin:10px 0 20px;
-        background:#241916; color:#F5EBD8;
-        border:1px solid #80604D;">
+.register-card input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 19px;
+    background: #08172f;
+    color: white;
+    border: 1px solid #315a91;
+    border-radius: 9px;
+    font-size: 14px;
+}
 
-        <label>Confirm Password</label>
-        <input type="password" name="confirm_password" required
-        minlength="8" placeholder="Confirm your password"
-        style="width:100%; padding:13px; margin:10px 0 25px;
-        background:#241916; color:#F5EBD8;
-        border:1px solid #80604D;">
+.register-card input:focus {
+    outline: none;
+    border-color: #13bfff;
+    box-shadow: 0 0 10px rgba(19, 191, 255, 0.3);
+}
 
-        <button type="submit"
-        style="width:100%; padding:14px;
-        background:#6B1F35; color:#F5EBD8;
-        border:1px solid #C5A46D; cursor:pointer;">
-            Create Account
-        </button>
+.register-card button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #087cff, #08c9f5);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(0, 153, 255, 0.4);
+    transition: 0.3s;
+}
 
-    </form>
+.register-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(0, 190, 255, 0.6);
+}
 
-    <p style="text-align:center; margin-top:25px; color:#B8A995;">
-        Already have an account?
-        <a href="/login" style="color:#C5A46D;">Login here</a>
-    </p>
+.register-link {
+    text-align: center;
+    color: #a9c8f5;
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+.register-card a {
+    color: #20caff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-card a:hover {
+    text-decoration: underline;
+}
+
+@media(max-width: 480px) {
+    .register-card {
+        padding: 27px 22px;
+    }
+}
+</style>
+
+<div class="register-wrapper">
+
+    <div class="register-card">
+
+        <p class="register-brand">PLACIFY</p>
+
+        <h1>Create Account</h1>
+
+        <p class="register-subtitle">
+            Start building your future with Placify.
+        </p>
+
+        <form method="POST" action="/register">
+
+            <label>Full Name</label>
+            <input type="text" name="name" required
+                   placeholder="Enter your full name">
+
+            <label>Email Address</label>
+            <input type="email" name="email" required
+                   placeholder="Enter your email">
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   minlength="8" required
+                   placeholder="Create a password (8 characters minimum)">
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm_password"
+                   minlength="8" required
+                   placeholder="Confirm your password">
+
+            <button type="submit">Create Account →</button>
+
+        </form>
+
+        <p class="register-link">
+            Already have an account?
+            <a href="/login">Login here</a>
+        </p>
+
+    </div>
 
 </div>
 
